@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Graduation.exe - System Initialized 🎓">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+    <title>Graduation.exe - System Initialized 🎓</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Fira Code', monospace;
+        }
+
+        @keyframes matrix-fall {
+            0% {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+        .matrix-char {
+            animation: matrix-fall linear infinite;
+            color: #00ff41;
+            text-shadow: 0 0 10px #00ff41;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .cursor-blink::after {
+            content: '█';
+            animation: blink 1s infinite;
+        }
+
+        @keyframes glitch {
+            0% {
+                transform: translate(0);
+            }
+
+            20% {
+                transform: translate(-2px, 2px);
+            }
+
+            40% {
+                transform: translate(-2px, -2px);
+            }
+
+            60% {
+                transform: translate(2px, 2px);
+            }
+
+            80% {
+                transform: translate(2px, -2px);
+            }
+
+            100% {
+                transform: translate(0);
+            }
+        }
+
+        .glitch:hover {
+            animation: glitch 0.3s infinite;
+        }
+
+        @keyframes scan {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            100% {
+                transform: translateY(100%);
+            }
+        }
+
+        .scanline {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 255, 65, 0.3);
+            animation: scan 4s linear infinite;
+        }
+
+        @keyframes flicker {
+
+            0%,
+            100% {
+                opacity: 0.05;
+            }
+
+            50% {
+                opacity: 0.1;
+            }
+        }
+
+        .terminal-flicker {
+            animation: flicker 0.15s infinite;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #00ff41, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .neon-border {
+            box-shadow: 0 0 10px #00ff41, 0 0 20px #00ff41, inset 0 0 10px rgba(0, 255, 65, 0.1);
+        }
+
+        .neon-text {
+            text-shadow: 0 0 10px #00ff41, 0 0 20px #00ff41, 0 0 30px #00ff41;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        .typing-effect {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid #00ff41;
+            animation: typing 3s steps(50) 1s forwards, blink 0.75s step-end infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-black text-green-400 min-h-screen overflow-x-hidden">
+    <!-- Matrix Rain Background -->
+    <div id="matrix" class="fixed inset-0 pointer-events-none opacity-20"></div>
+    <div class="scanline"></div>
+
+    <!-- Terminal Flicker Overlay -->
+    <div class="terminal-flicker fixed inset-0 bg-green-500 pointer-events-none"></div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 container mx-auto px-4 py-8 max-w-6xl">
+
+        <!-- Terminal Header -->
+        <div class="mb-8 animate-[fadeIn_1s_ease-out]">
+            <div class="border-2 border-green-500 neon-border rounded-lg p-4 bg-black/80 backdrop-blur-sm">
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    <span class="ml-2 text-sm">root@graduation:~$</span>
+                </div>
+                <div class="font-mono text-sm space-y-1">
+                    <p class="text-green-400">> Initializing graduation sequence...</p>
+                    <p class="text-cyan-400">> Loading ceremony data... <span class="text-green-500">[OK]</span></p>
+                    <p class="text-purple-400">> Compiling celebration.exe... <span class="text-green-500">[DONE]</span>
+                    </p>
+                    <p class="text-yellow-400">> System ready. Welcome <span
+                            class="text-green-400 neon-text">GUEST</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ASCII Art Header -->
+        <div class="text-center mb-12 glitch">
+            <pre class="text-green-500 neon-text text-xs sm:text-sm md:text-base leading-tight inline-block">
+   ____               _             _   _             
+  / ___|_ __ __ _  __| |_   _  __ _| |_(_) ___  _ __  
+ | |  _| '__/ _` |/ _` | | | |/ _` | __| |/ _ \| '_ \ 
+ | |_| | | | (_| | (_| | |_| | (_| | |_| | (_) | | | |
+  \____|_|  \__,_|\__,_|\__,_|\__,_|\__|_|\___/|_| |_|
+                                                       
+            </pre>
+            <div class="text-4xl md:text-6xl font-bold mt-4 gradient-text">
+                CLASS OF 2021
+            </div>
+        </div>
+
+        <!-- Code Block Invitation -->
+        <div
+            class="mb-12 border-2 border-cyan-500 rounded-lg p-6 bg-black/90 backdrop-blur-sm shadow-2xl hover:shadow-cyan-500/50 transition-all duration-300">
+            <div class="flex items-start gap-3 mb-4">
+                <span class="text-cyan-500">1</span>
+                <div class="flex-1">
+                    <code class="text-purple-400">const</code>
+                    <code class="text-yellow-400"> invitation</code>
+                    <code class="text-white"> = {</code>
+                </div>
+            </div>
+
+            <div class="ml-8 space-y-2 text-sm md:text-base">
+                <div class="flex items-start gap-3">
+                    <span class="text-gray-600">2</span>
+                    <div>
+                        <code class="text-cyan-400">to</code>
+                        <code class="text-white">: </code>
+                        <code class="text-green-400">"Các bạn thân yêu của mình"</code>
+                        <code class="text-white">,</code>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                    <span class="text-gray-600">3</span>
+                    <div>
+                        <code class="text-cyan-400">from</code>
+                        <code class="text-white">: </code>
+                        <code class="text-green-400">"Your Dev Friend"</code>
+                        <code class="text-white">,</code>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                    <span class="text-gray-600">4</span>
+                    <div>
+                        <code class="text-cyan-400">event</code>
+                        <code class="text-white">: </code>
+                        <code class="text-green-400">"Lễ Tốt Nghiệp 🎓"</code>
+                        <code class="text-white">,</code>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                    <span class="text-gray-600">5</span>
+                    <div>
+                        <code class="text-cyan-400">message</code>
+                        <code class="text-white">: </code>
+                        <code
+                            class="text-green-400">"Hành trình 4 năm đại học cuối cùng cũng đã hoàn thành! Mình rất mong được chia sẻ khoảnh khắc đặc biệt này cùng bạn. Đến nhé, sẽ vui lắm! 🎉"</code>
+                        <code class="text-white">,</code>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                    <span class="text-gray-600">6</span>
+                    <div>
+                        <code class="text-cyan-400">vibe</code>
+                        <code class="text-white">: </code>
+                        <code class="text-yellow-400">"chill"</code>
+                        <code class="text-white">,</code>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                    <span class="text-gray-600">7</span>
+                    <div>
+                        <code class="text-cyan-400">importance</code>
+                        <code class="text-white">: </code>
+                        <code class="text-red-400">SUPER_IMPORTANT</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-start gap-3 mt-4">
+                <span class="text-cyan-500">8</span>
+                <code class="text-white">};</code>
+            </div>
+        </div>
+
+        <!-- Event Details Grid -->
+        <div class="grid md:grid-cols-3 gap-6 mb-12">
+            <!-- Date/Time -->
+            <div
+                class="border-2 border-green-500 rounded-lg p-6 bg-black/80 backdrop-blur-sm hover:scale-105 transition-transform duration-300 neon-border">
+                <div class="text-sm text-gray-400 mb-2">// DateTime instance</div>
+                <div class="text-2xl mb-4">📅</div>
+                <code class="text-green-400 text-sm block mb-2">event.date = {</code>
+                <div class="ml-4 text-sm space-y-1">
+                    <div><code class="text-cyan-400">day</code>: <code class="text-yellow-400">09</code>,</div>
+                    <div><code class="text-cyan-400">month</code>: <code class="text-yellow-400">01</code>,</div>
+                    <div><code class="text-cyan-400">year</code>: <code class="text-yellow-400">2026</code>,</div>
+                    <div><code class="text-cyan-400">time</code>: <code class="text-green-400">"11:00 AM"</code></div>
+                </div>
+                <code class="text-green-400 text-sm">}</code>
+            </div>
+
+            <!-- Location -->
+            <div
+                class="border-2 border-cyan-500 rounded-lg p-6 bg-black/80 backdrop-blur-sm hover:scale-105 transition-transform duration-300 neon-border">
+                <div class="text-sm text-gray-400 mb-2">// Location object</div>
+                <div class="text-2xl mb-4">📍</div>
+                <code class="text-cyan-400 text-sm block mb-2">location = {</code>
+                <div class="ml-4 text-sm space-y-1">
+                    <div><code class="text-cyan-400">venue</code>: <code
+                            class="text-green-400">"Phân khu Đào tạo E1, Khu Công nghệ cao, Phường Tăng Nhơn Phú, TP.HCM"</code>,
+                    </div>
+                    <div><code class="text-cyan-400">place</code>: <code
+                            class="text-green-400">"Trường ĐH HUTECH"</code>,
+                    </div>
+                    <div><code class="text-cyan-400">accessible</code>: <code class="text-yellow-400">true</code>,</div>
+                    <div><code class="text-cyan-400">mapUrl</code>: <a
+                            href="https://www.google.com/maps/place/Vietnam,+Th%C3%A0nh+ph%E1%BB%91+H%E1%BB%93+Ch%C3%AD+Minh,+Th%E1%BB%A7+%C4%90%E1%BB%A9c,+Hi%E1%BB%87p+Ph%C3%BA,+Song+H%C3%A0nh+Xa+L%E1%BB%99+H%C3%A0+N%E1%BB%99i,+Ph%C3%A2n+khu+%C4%91%C3%A0o+t%E1%BA%A1o/@10.8555204,106.7852114,204m/data=!3m1!1e3!4m6!3m5!1s0x3175276e82157f5b:0xbeaba89dc79d6db7!8m2!3d10.8552886!4d106.7858417!16s%2Fg%2F11xrdk2l8n?entry=ttu&g_ep=EgoyMDI1MTIwOS4wIKXMDSoASAFQAw%3D%3D"
+                            target="_blank" class="text-green-400 hover:text-cyan-400 transition-colors"><code
+                                class="text-green-400 hover:text-cyan-400">"📍 Xem bản đồ"</code></a></div>
+                </div>
+                <code class="text-cyan-400 text-sm">}</code>
+            </div>
+
+            <!-- Dress Code -->
+            <div
+                class="border-2 border-purple-500 rounded-lg p-6 bg-black/80 backdrop-blur-sm hover:scale-105 transition-transform duration-300 neon-border">
+                <div class="text-sm text-gray-400 mb-2">// DressCode enum</div>
+                <div class="text-2xl mb-4">👔</div>
+                <code class="text-purple-400 text-sm block mb-2">dressCode = {</code>
+                <div class="ml-4 text-sm space-y-1">
+                    <div><code class="text-cyan-400">style</code>: <code class="text-green-400">"Semi-Formal"</code>,
+                    </div>
+                    <div><code class="text-cyan-400">formal</code>: <code class="text-yellow-400">true</code>,</div>
+                    <div><code class="text-cyan-400">casual</code>: <code class="text-yellow-400">false</code></div>
+                </div>
+                <code class="text-purple-400 text-sm">}</code>
+            </div>
+        </div>
+
+        <!-- RSVP Terminal -->
+        <div class="border-2 border-green-500 rounded-lg p-6 bg-black/90 backdrop-blur-sm mb-8 neon-border">
+            <div class="mb-4">
+                <code class="text-gray-400">// Execute RSVP function</code>
+            </div>
+            <div class="mb-4">
+                <code class="text-purple-400">function </code>
+                <code class="text-yellow-400">confirmAttendance</code>
+                <code class="text-white">() {</code>
+            </div>
+            <div class="ml-8 mb-4">
+                <code class="text-cyan-400">console</code>
+                <code class="text-white">.</code>
+                <code class="text-yellow-400">log</code>
+                <code class="text-white">(</code>
+                <code class="text-green-400">"Đang xác nhận tham dự..."</code>
+                <code class="text-white">);</code>
+            </div>
+            <div class="ml-8 mb-4">
+                <code class="text-purple-400">return</code>
+                <code class="text-white"> { </code>
+                <code class="text-cyan-400">success</code>
+                <code class="text-white">: </code>
+                <code class="text-yellow-400">true</code>
+                <code class="text-white"> };</code>
+            </div>
+            <div class="mb-6">
+                <code class="text-white">}</code>
+            </div>
+
+            <button onclick="executeRSVP()"
+                class="w-full bg-gradient-to-r from-green-500 to-cyan-500 text-black font-bold py-4 px-8 rounded-lg hover:from-green-400 hover:to-cyan-400 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-green-500/50">
+                <span class="text-lg">▶ RUN confirmAttendance()</span>
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <div class="border-t-2 border-green-500 pt-6 text-center space-y-2">
+            <div class="text-sm text-gray-500">
+                <code>// Developed with ❤️ by a Web Developer</code>
+            </div>
+            <div class="text-xs text-gray-600">
+                <code>© 2026 | Built with: HTML5 + TailwindCSS + JavaScript + ☕</code>
+            </div>
+            <div class="text-xs text-cyan-400">
+                <code>git commit -m "Best graduation invitation ever 🎓"</code>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Matrix Rain Effect
+        function createMatrixRain() {
+            const matrix = document.getElementById('matrix');
+            const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+            const columns = Math.floor(window.innerWidth / 20);
+
+            for (let i = 0; i < columns; i++) {
+                const column = document.createElement('div');
+                column.className = 'matrix-char';
+                column.style.position = 'absolute';
+                column.style.left = i * 20 + 'px';
+                column.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                column.style.animationDelay = Math.random() * 5 + 's';
+                column.textContent = chars[Math.floor(Math.random() * chars.length)];
+                matrix.appendChild(column);
+            }
+        }
+
+        // Terminal typing effect
+        function typeCommand(element, text, speed = 50) {
+            let i = 0;
+            element.textContent = '';
+            const interval = setInterval(() => {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(interval);
+                }
+            }, speed);
+        }
+
+        // RSVP Function
+        function executeRSVP() {
+            const terminal = document.createElement('div');
+            terminal.className = 'fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-8';
+            terminal.innerHTML = `
+                <div class="border-2 border-green-500 rounded-lg p-8 bg-black max-w-2xl w-full neon-border">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        <span class="ml-2 text-sm text-green-400">root@graduation:~$</span>
+                    </div>
+                    <div class="font-mono text-sm space-y-2 mb-6">
+                        <p class="text-green-400">> node confirmAttendance.js</p>
+                        <p class="text-cyan-400">> Connecting to server...</p>
+                        <p class="text-yellow-400">> Processing request...</p>
+                        <p class="text-green-500">> ✓ RSVP confirmed successfully!</p>
+                        <p class="text-purple-400">> Sending confirmation email...</p>
+                        <p class="text-green-500">> ✓ Email sent!</p>
+                        <br>
+                        <p class="text-green-400 neon-text text-xl">🎉 CẢM ƠN BẠN ĐÃ XÁC NHẬN! 🎉</p>
+                        <p class="text-cyan-400">Hẹn gặp bạn tại lễ tốt nghiệp! 🎓</p>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="w-full bg-green-500 text-black font-bold py-3 px-6 rounded-lg hover:bg-green-400 transition-all">
+                        [ ENTER ] Close Terminal
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(terminal);
+
+            // Create confetti
+            createConfetti();
+        }
+
+        // Confetti effect
+        function createConfetti() {
+            const colors = ['#00ff41', '#00ffff', '#ff00ff', '#ffff00'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'fixed w-2 h-2 rounded-full';
+                    confetti.style.left = Math.random() * window.innerWidth + 'px';
+                    confetti.style.top = '-10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animation = `confetti-fall ${Math.random() * 3 + 2}s linear forwards`;
+                    confetti.style.zIndex = '9999';
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 20);
+            }
+        }
+
+        // Initialize
+        createMatrixRain();
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'Enter') {
+                executeRSVP();
+            }
+        });
+
+        // Console Easter Egg
+        console.log('%c> System initialized successfully! 🎓', 'color: #00ff41; font-size: 20px; font-weight: bold;');
+        console.log('%c> Tip: Press Ctrl+Enter to quickly RSVP!', 'color: #00ffff; font-size: 14px;');
+        console.log('%c> Made with ❤️ by a Web Developer', 'color: #ff00ff; font-size: 12px;');
+    </script>
+</body>
+
+</html>
